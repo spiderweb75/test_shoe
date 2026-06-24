@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SOLE//X — Premium Shoe Website"
+version = "1.0.0"
+id = "artifacts/solex"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20125
+
+[services.development]
+run = "pnpm --filter @workspace/solex run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/solex", "run", "build" ]
+publicDir = "artifacts/solex/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20125"
+BASE_PATH = "/"

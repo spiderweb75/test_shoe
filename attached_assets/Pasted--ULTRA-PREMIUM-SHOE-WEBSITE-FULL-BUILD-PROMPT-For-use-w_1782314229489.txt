@@ -1,0 +1,575 @@
+🔥 ULTRA PREMIUM SHOE WEBSITE — FULL BUILD PROMPT
+For use with Lovable.dev or Bolt.new
+---
+
+⚠️ CRITICAL RULES BEFORE YOU START — READ ALL OF THESE FIRST
+
+1. DO NOT use any AI-generated images or placeholder images. Every single image used on this website MUST come from the uploaded image assets: `ezgif-frame-001.jpg` through `ezgif-frame-061.jpg`. These 61 frames are a sequential animation sequence of a rotating shoe. Use ONLY these files for all images. No stock photos. No unsplash. No lorem picsum. No placeholders. Nothing else.
+
+2. ALL 61 image frames (`ezgif-frame-001.jpg` to `ezgif-frame-061.jpg`) MUST be uploaded into the project and referenced by their exact filenames. Place them in a folder named `/public/frames/` inside the project. Each frame is a 1080×720px JPG image showing a different angle of a rotating shoe. These frames together form a scroll-driven animation sequence.
+
+3. The scroll animation is the CENTERPIECE of this website. When the user scrolls down through the hero section, the shoe must rotate smoothly through all 61 frames in sequence — frame 001 shows first, and frame 061 shows last, creating a full 360-degree rotation effect. This must feel buttery smooth and perfectly timed to scroll position. Do NOT use autoplay or timer-based animation for this — it MUST be driven by scroll position using JavaScript's IntersectionObserver or a scroll event listener that maps `window.scrollY` to the current frame index.
+
+4. Dark mode only. The entire website background is deep black (`#0A0A0A` or `#050505`). There is NO light mode. Do not add a theme toggle. The website is permanently in dark mode.
+
+5. Color palette — strictly follow this:
+   - Primary background: `#050505` (near-black)
+   - Secondary background (card surfaces): `#0F0F0F` or `#111111`
+   - Accent red (primary): `#E8000D` (bright vivid red)
+   - Accent red (deep): `#8B0000` (dark blood red)
+   - Accent red (glow): `rgba(232, 0, 13, 0.3)` for glows and shadows
+   - Pure white text: `#FFFFFF`
+   - Dimmed text: `#A0A0A0`
+   - Subtle border: `rgba(255, 255, 255, 0.06)`
+   - Red border glow: `rgba(232, 0, 13, 0.4)`
+
+6. Font rules — strictly follow this:
+   - Import from Google Fonts: `Orbitron` (for the brand name / logo / big hero titles), `Rajdhani` (for section headings and feature labels), and `Inter` (for body text, descriptions, prices, and buttons).
+   - Brand name text: `Orbitron`, weight 900, uppercase, color `#FFFFFF`, with a red text-shadow glow: `0 0 20px rgba(232, 0, 13, 0.6), 0 0 40px rgba(232, 0, 13, 0.3)`.
+   - Hero tagline text: `Rajdhani`, weight 700, size 48–72px on desktop, color `#FFFFFF`.
+   - Section headings: `Rajdhani`, weight 600, uppercase letter-spacing 4px, color `#FFFFFF`.
+   - Body / description text: `Inter`, weight 400, color `#A0A0A0`.
+   - Price / stat numbers: `Orbitron`, weight 700, color `#E8000D`.
+   - Button text: `Rajdhani`, weight 700, uppercase, letter-spacing 2px.
+   - Spec labels: `Rajdhani`, weight 500, color `#A0A0A0`.
+
+7. No generic layout. This is a cinematic, premium, scroll-experience website. Not a template. Not a bootstrap grid. Everything must feel custom and intentional. Build it as a single-page application using React + Vite + Tailwind CSS (for Lovable) or Astro / Vite / React (for Bolt).
+
+8. The website must be fully responsive — mobile-first, working on phones, tablets, and desktops. On mobile, the scroll animation section should still work using touch scroll events.
+
+---
+
+🏗️ COMPLETE WEBSITE STRUCTURE — SECTION BY SECTION
+
+➤ Section 1: NAVIGATION BAR (Sticky, always visible)
+
+Position: Fixed at top. `position: fixed; top: 0; left: 0; right: 0; z-index: 9999;`
+
+Background: Glassmorphism effect — `background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(232, 0, 13, 0.15);`
+
+Layout: Full-width flex row. Three zones:
+- Left: Brand logo — text "SOLE//X" in `Orbitron` font, weight 900, size 20px, color `#FFFFFF`, with red glow text-shadow. The `//` part should be colored `#E8000D`.
+- Center: Navigation links — "Home", "Features", "Design", "Specs", "Buy Now". Font: `Rajdhani`, weight 600, size 15px, uppercase, color `#A0A0A0`. On hover: color transitions to `#FFFFFF` and a red underline appears from left to right using a CSS `::after` pseudo-element with `width: 0` → `width: 100%` transition (0.3s ease).
+- Right: A "BUY NOW" CTA button — `background: #E8000D; color: #FFFFFF; font: Rajdhani 700 13px uppercase; letter-spacing: 2px; padding: 10px 24px; border: none; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);` (angled/slanted button shape). On hover: `background: #FF1A24; box-shadow: 0 0 20px rgba(232,0,13,0.5);`
+
+Animation on load: The navbar slides down from `transform: translateY(-100%)` to `transform: translateY(0)` with `opacity: 0` → `opacity: 1` over 0.8s ease-out. Delay 0.2s.
+
+On scroll: When user scrolls past 50px, add a stronger blur and red glow border: `border-bottom: 1px solid rgba(232, 0, 13, 0.35);`
+
+Mobile: Hamburger menu (3 horizontal red lines, `background: #E8000D`). On click, a full-screen overlay opens from right to left (slide-in from `translateX(100%)` to `translateX(0)`) with nav links stacked vertically, centered, large Rajdhani font.
+
+---
+
+➤ Section 2: HERO SECTION (Full Viewport, Cinematic Opening)
+
+Height: `min-height: 100vh;` Full viewport height.
+
+Background: Animated gradient mesh background — use CSS animated `@keyframes` to slowly shift a radial gradient. Start with:
+```css
+background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(139,0,0,0.25) 0%, transparent 70%),
+            radial-gradient(ellipse 60% 80% at 80% 30%, rgba(232,0,13,0.12) 0%, transparent 60%),
+            radial-gradient(ellipse 100% 100% at 50% 100%, rgba(100,0,0,0.18) 0%, transparent 60%),
+            #050505;
+animation: bgPulse 8s ease-in-out infinite alternate;
+```
+Keyframes: `bgPulse` slowly shifts the radial gradient sizes by ±10% and opacity ±0.05, creating a living, breathing background.
+
+Also add: A subtle animated particle or noise texture overlay using an SVG `` filter at very low opacity (0.03) — this gives the background a cinematic film-grain/texture without being distracting.
+
+**Grid lines:** Behind the content, render a CSS grid-line pattern (like a tech/HUD look) using `background-image: linear-gradient(rgba(232,0,13,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,0,13,0.03) 1px, transparent 1px); background-size: 80px 80px;` This gives a very subtle red grid overlay across the entire dark background.
+
+**Layout:** Two-column on desktop (50/50). Left column = text content. Right column = the shoe image display canvas.
+
+**LEFT COLUMN — Text content:**
+
+- **Micro-label above title:** A small pill badge — `background: rgba(232,0,13,0.1); border: 1px solid rgba(232,0,13,0.4); border-radius: 4px; padding: 4px 12px;` with text `◉ NEW ARRIVAL 2025` in `Rajdhani` weight 600 size 12px, color `#E8000D`, uppercase, letter-spacing 3px. This pill has a slow pulse animation: `box-shadow: 0 0 0 0 rgba(232,0,13,0.4)` → `0 0 0 10px rgba(232,0,13,0)` repeated with `animation: pulse 2s infinite`.
+
+- **Main hero title (H1):**
+  - Line 1: "REDEFINE" — `Orbitron` font, weight 900, size 72px desktop / 40px mobile, color `#FFFFFF`, letter-spacing -1px.
+  - Line 2: "YOUR STRIDE" — same font, but the word "STRIDE" has a red gradient: `background: linear-gradient(135deg, #E8000D 0%, #FF6B6B 50%, #E8000D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: gradientShift 3s linear infinite;`
+  - Line 3: A thin line separator: `width: 60px; height: 2px; background: #E8000D; margin: 16px 0;` with a shimmer animation going from left to right.
+
+- **Subtitle/description:** Below the separator: "Engineered for those who demand more. Every curve, every sole, every stitch — precision-crafted for the extraordinary." — `Inter` font, weight 400, size 17px, color `#A0A0A0`, line-height 1.7. Max-width 420px.
+
+- **Stats row:** 3 stat boxes in a horizontal row, with thin red left borders:
+  - Stat 1: Number `61` in `Orbitron` 700 32px `#E8000D` / label "Animation Frames" in `Rajdhani` 400 12px `#A0A0A0`
+  - Stat 2: Number `360°` in `Orbitron` 700 32px `#E8000D` / label "Full Rotation" in `Rajdhani` 400 12px `#A0A0A0`
+  - Stat 3: Number `#1` in `Orbitron` 700 32px `#E8000D` / label "Premium Design" in `Rajdhani` 400 12px `#A0A0A0`
+  - Each stat box: `border-left: 2px solid #E8000D; padding-left: 16px;`
+  - Stats animate in counting upward on load using a `CountUp` effect in JS (from 0 to the target number over 1.5s).
+
+- **CTA Buttons row (two buttons):**
+  - Button 1 (primary): "EXPLORE NOW" — `background: #E8000D; color: #FFFFFF; font: Rajdhani 700 14px; letter-spacing: 3px; padding: 16px 40px; clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);` On hover: `box-shadow: 0 0 30px rgba(232,0,13,0.6), 0 0 60px rgba(232,0,13,0.3); transform: translateY(-2px);` Transition 0.3s.
+  - Button 2 (secondary outline): "WATCH FILM" with a play icon (▶) — `background: transparent; color: #FFFFFF; font: Rajdhani 700 14px; letter-spacing: 3px; padding: 16px 40px; border: 1px solid rgba(255,255,255,0.2);` On hover: `border-color: #E8000D; color: #E8000D; box-shadow: inset 0 0 20px rgba(232,0,13,0.05);`
+
+- **Animation order for left column:** Items appear from bottom up with staggered fade-in using Intersection Observer or a load trigger. Order: pill badge (0ms delay) → H1 line 1 (100ms) → H1 line 2 (200ms) → separator (300ms) → subtitle (400ms) → stats row (600ms) → buttons (800ms). Each item animates: `opacity: 0; transform: translateY(30px)` → `opacity: 1; transform: translateY(0)` with `transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
+
+**RIGHT COLUMN — Shoe canvas:**
+
+- A `
+
+` element or an `` element (you can use `` with JS swapping the `src` attribute — simpler, more reliable). The image display area is centered, `width: 90%; max-width: 560px; aspect-ratio: 3/2;`
+
+- **Preload all 61 frames on page load** using JavaScript. Create an array of 61 `Image()` objects, set their `src` to each frame file, and listen for all to load. Show a loading progress indicator (a thin red line at the top of the canvas that fills to 100%) while frames load.
+
+- **Initial state:** Show `ezgif-frame-001.jpg` — the shoe is visible immediately when the page loads.
+
+- **Auto-intro animation on load:** When the page first loads (after frames are preloaded), automatically animate the shoe from frame 1 to frame 15 and back to frame 1 over 2 seconds — a gentle "teaser" rotation that hints at the scroll interaction to come.
+
+- **Floating annotation HUD elements** around the shoe (pure CSS/HTML, NOT on the image itself):
+  - Top-left of shoe area: a small tag reading `"ULTRA-GRIP SOLE"` with a thin line connecting to the bottom of the shoe — `font: Rajdhani 500 11px; color: #E8000D; letter-spacing: 2px;` The line is `1px solid rgba(232,0,13,0.5)`.
+  - Right side of shoe area: a tag reading `"REACTIVE CUSHION"` connecting to the midsole.
+  - Bottom right: `"PRECISION FIT"` tag.
+  - These tags all fade in with a delay after the page loads, using the same staggered animation. They subtly pulse with `opacity: 0.7` → `1` every 3s.
+
+- **Red ambient glow behind the shoe image:** Use a CSS `::before` pseudo-element behind the shoe canvas: `background: radial-gradient(ellipse 70% 40% at 50% 60%, rgba(232,0,13,0.15) 0%, transparent 70%); filter: blur(40px);` This makes the shoe look like it's glowing red from beneath.
+
+- **Scroll cue at bottom of hero:** A centered animated arrow pointing down — `border-left: 2px solid #E8000D; border-bottom: 2px solid #E8000D; width: 16px; height: 16px; transform: rotate(-45deg); animation: bounceDown 1.5s infinite;` with text "SCROLL TO ROTATE" in `Rajdhani` 10px `#A0A0A0` letter-spacing 3px above it. This disappears after user starts scrolling.
+
+---
+
+### ➤ Section 3: SCROLL ANIMATION SECTION (THE MAIN EVENT — 360° Shoe Rotation)
+
+**This is the most important section of the entire website. Do it exactly as described.**
+
+**Height:** Make this section `height: 6100px` (100px per frame × 61 frames). This gives the user enough scroll distance to comfortably rotate through all 61 frames.
+
+**Layout:** `position: sticky; top: 0; height: 100vh; overflow: hidden;` wraps the content inside a `position: relative; height: 6100px;` parent container.
+
+**Background during scroll section:** Same animated dark background as the hero. The grid lines continue. The red ambient gradients continue.
+
+**The sticky canvas panel:**
+- Center of screen: the shoe image, same `` element used in hero, now swapping frames based on scroll.
+- `width: min(65vw, 700px); aspect-ratio: 3/2; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);`
+
+**The scroll-to-frame JavaScript logic:**
+```javascript
+const totalFrames = 61;
+const frameHeight = 100; // px scroll per frame
+const sectionStart = /* top offset of this section in px */;
+
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY - sectionStart;
+  const frameIndex = Math.min(
+    Math.max(Math.floor(scrolled / frameHeight), 0),
+    totalFrames - 1
+  );
+  const paddedIndex = String(frameIndex + 1).padStart(3, '0');
+  shoeImage.src = `/frames/ezgif-frame-${paddedIndex}.jpg`;
+});
+```
+Use `requestAnimationFrame` to throttle for performance. Pre-cache all 61 frames as `Image` objects so swapping is instant.
+
+**Floating HUD text that changes as user scrolls:**
+- The section is divided into 4 scroll "zones" (roughly every 15 frames):
+  - **Zone 1 (frames 1–15):** Left panel shows: heading `"FRONT VIEW"` in `Rajdhani` 700 28px `#FFFFFF`; sub-text `"Streamlined aerodynamic toe cap engineered for maximum forward propulsion."` in `Inter` 400 15px `#A0A0A0`. Right panel: a small icon/badge showing `"AERO DESIGN"`.
+  - **Zone 2 (frames 16–30):** Left panel: `"LATERAL PROFILE"` / `"Reinforced side paneling provides ankle support without sacrificing style or flexibility."`. Right panel: `"FLEX PANEL"` badge.
+  - **Zone 3 (frames 31–45):** Left panel: `"HEEL DETAIL"` / `"Carbon-fiber heel counter for energy return and unmatched stability on every surface."`. Right panel: `"CARBON TECH"` badge.
+  - **Zone 4 (frames 46–61):** Left panel: `"SOLE REVEAL"` / `"Triple-density outsole with adaptive grip zones — designed to grip any terrain, in any weather."`. Right panel: `"GRIP TECH"` badge.
+- Each zone's text fades out and a new zone's text fades in with `transition: opacity 0.4s ease, transform 0.4s ease`. Outgoing text: `opacity: 0; transform: translateX(-20px)`. Incoming text: `opacity: 0; transform: translateX(20px)` → `opacity: 1; transform: translateX(0)`.
+
+**Progress indicator:** On the right side of the screen, a thin vertical line with a red dot that moves down as the user scrolls through the 61 frames. `position: fixed; right: 32px; top: 50%; transform: translateY(-50%); height: 200px;` The track is `1px solid rgba(255,255,255,0.1)`. The dot is `8px × 8px; background: #E8000D; border-radius: 50%; box-shadow: 0 0 10px #E8000D;` and moves from top to bottom of the track based on scroll progress through the section. Next to the dot, show the current frame number: `"024/061"` in `Orbitron` 11px `#E8000D`.
+
+**Scroll percentage text:** At top-right corner of the shoe: small text showing current angle — `"180°"` or calculated `(frameIndex / 60) * 360 + "°"` in `Orbitron` 12px `#E8000D` with red glow.
+
+---
+
+### ➤ Section 4: FEATURES SHOWCASE (Bento Grid Layout)
+
+**Title area:**
+- Section label: `"ENGINEERED EXCELLENCE"` in `Rajdhani` 600 12px `#E8000D` uppercase letter-spacing 5px, centered.
+- H2: `"BUILT DIFFERENT"` in `Orbitron` 900 52px `#FFFFFF` centered. The word "DIFFERENT" has the animated red gradient treatment from Section 2.
+- Underline: 80px wide, 2px tall, `background: linear-gradient(90deg, transparent, #E8000D, transparent)` centered below the H2, with left-to-right shimmer animation.
+
+**Layout:** An asymmetric bento grid — NOT a regular card grid. Use CSS Grid:
+```
+grid-template-columns: 2fr 1fr 1fr;
+grid-template-rows: auto auto;
+gap: 16px;
+```
+
+**Card 1 (large, spanning 1 column, 2 rows — leftmost):**
+- Background: `#0F0F0F` with `border: 1px solid rgba(232,0,13,0.15)`.
+- Show a large still frame from the shoe sequence: use `ezgif-frame-031.jpg` (the midpoint, ~side view) as a large background image: `object-fit: cover; width: 100%; height: 100%; opacity: 0.9;`
+- A red gradient overlay at the bottom: `background: linear-gradient(to top, #050505 0%, transparent 60%);`
+- Over the overlay: heading `"360° ROTATION VIEW"` in `Rajdhani` 700 22px `#FFFFFF`; sub-text `"Experience every detail with our full-angle showcase technology."` in `Inter` 400 13px `#A0A0A0`.
+- On hover: `transform: scale(1.02); box-shadow: 0 0 30px rgba(232,0,13,0.2); border-color: rgba(232,0,13,0.4);` transition 0.4s.
+
+**Card 2 (top-center):**
+- Background: dark with a red icon centered.
+- Icon: A lightning bolt SVG, `fill: #E8000D; width: 40px; height: 40px;`
+- Below icon: `"INSTANT RESPONSE"` in `Rajdhani` 700 18px `#FFFFFF`. Sub: `"0ms reaction cushioning system"` in `Inter` 400 12px `#A0A0A0`.
+- Hover: `background: rgba(232,0,13,0.05); border-color: rgba(232,0,13,0.35);`
+
+**Card 3 (top-right):**
+- Same layout as Card 2.
+- Icon: A feather/weight SVG or a "W" icon in red.
+- `"ULTRA LIGHTWEIGHT"` / `"195g total shoe weight"`.
+
+**Card 4 (bottom-center):**
+- Spanning the center-bottom.
+- A horizontal bar graph showing 3 metrics with animated bars:
+  - Comfort: bar fills to 97% on scroll into view.
+  - Performance: fills to 94%.
+  - Durability: fills to 99%.
+  - Bars: `height: 4px; background: linear-gradient(90deg, #8B0000, #E8000D, #FF6B6B);` with glow: `box-shadow: 0 0 8px rgba(232,0,13,0.5);`
+  - Labels: `Rajdhani` 500 13px `#A0A0A0`. Percentages: `Orbitron` 600 14px `#E8000D`.
+  - Bars start at `width: 0` and animate to their target width using `transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)` when scrolled into view via IntersectionObserver.
+
+**Card 5 (bottom-right):**
+- `"AVAILABLE IN 8 COLORWAYS"` with 8 color dot swatches in a 2×4 grid:
+  - Black, Crimson Red, Midnight Navy, Stealth Grey, Electric Blue, Forest Green, Burnt Orange, Pure White.
+  - Dots: `width: 24px; height: 24px; border-radius: 50%;` The active dot has a `box-shadow: 0 0 8px currentColor;` ring.
+
+**All feature cards:**
+- `border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); background: #0F0F0F;`
+- Cards animate in from below when they enter the viewport — `opacity: 0; transform: translateY(40px)` → `opacity: 1; transform: translateY(0)` via IntersectionObserver, with staggered delays (0ms, 100ms, 200ms, 300ms, 400ms).
+
+---
+
+### ➤ Section 5: TECH SPECS STRIP (Full Width, Dark)
+
+**Background:** `#080808` with a very subtle red diagonal stripe pattern: `background-image: repeating-linear-gradient(45deg, rgba(232,0,13,0.02) 0px, rgba(232,0,13,0.02) 1px, transparent 1px, transparent 40px);`
+
+**Title:** `"TECHNICAL SPECIFICATIONS"` — `Rajdhani` 600 12px `#E8000D` letter-spacing 5px, centered. H2: `"THE NUMBERS"` — `Orbitron` 900 48px `#FFFFFF` centered.
+
+**Layout:** 4-column grid on desktop, 2-column on tablet, 1-column on mobile.
+
+**Each spec block:**
+- A thin red top border: `border-top: 1px solid #E8000D; padding-top: 24px;`
+- Spec label: `Rajdhani` 500 12px `#A0A0A0` uppercase letter-spacing 3px.
+- Spec value: `Orbitron` 700 36px `#FFFFFF`. If numeric, animate with CountUp.
+- Spec unit: `Rajdhani` 400 14px `#E8000D`.
+
+**The 8 specs to display:**
+1. `195g` / `SHOE WEIGHT`
+2. `61` frames / `ANIMATION FRAMES`
+3. `360°` / `VIEW ROTATION`
+4. `3` layers / `SOLE DENSITY`
+5. `99%` / `COMFORT RATING`
+6. `8` colors / `COLORWAYS`
+7. `12mm` / `HEEL DROP`
+8. `∞` / `DURABILITY`
+
+**Animation:** Each spec block slides in from bottom when scrolled into view, with delays staggered by 80ms per block.
+
+---
+
+### ➤ Section 6: IMMERSIVE FULL-SCREEN PARALLAX BANNER
+
+**Height:** `80vh` minimum.
+
+**Background image:** Use `ezgif-frame-031.jpg` (side-profile midpoint frame) as a full-bleed background — `background-image: url('/frames/ezgif-frame-031.jpg'); background-size: cover; background-position: center; background-attachment: fixed;` (parallax scroll effect). Add over it: `background-blend-mode: luminosity` with a red gradient overlay: `background: linear-gradient(135deg, rgba(139,0,0,0.7) 0%, rgba(5,5,5,0.8) 60%, rgba(232,0,13,0.4) 100%);` OVER the image.
+
+**Content (centered):**
+- Large centered text: `"WHERE EVERY"` / `"STEP COUNTS"` — `Orbitron` 900 80px `#FFFFFF` centered. Line 2: `"STEP"` has animated red gradient (same as hero). 
+- Below: a short quote — `"Not just a shoe. A statement."` — `Inter` 300 italic 24px `#FFFFFF` opacity 0.7.
+- Below the quote: the "EXPLORE NOW" CTA button (same angled style as hero).
+
+**Decorative elements:**
+- Two thin horizontal red lines (1px) spanning the full width, one at 20% height and one at 80% height: `background: linear-gradient(90deg, transparent, #E8000D, transparent); height: 1px; width: 100%; opacity: 0.4;`
+- Corner decorators: small L-shaped brackets in red at all 4 corners of this section's content box: CSS `::before` and `::after` with `border-top` and `border-left` in `#E8000D`.
+
+---
+
+### ➤ Section 7: COLOR VARIANTS SHOWCASE (Interactive Swatch Selector)
+
+**Title:** `"COLOR YOUR WORLD"` — `Orbitron` 900 48px centered. Sub: `"Available in 8 exclusive colorways, each precision-matched."` — `Inter` 400 16px `#A0A0A0` centered.
+
+**Layout:** Large shoe image on left (use `ezgif-frame-001.jpg`), controls on right.
+
+**Controls on right:**
+- Stack of 8 color swatches, each as a pill/row:
+  - A circular dot (30px, colored), then a name label: e.g. "MIDNIGHT BLACK", "CRIMSON FIRE", "STEALTH GREY", etc.
+  - Selected swatch: `border: 2px solid #E8000D; box-shadow: 0 0 12px rgba(232,0,13,0.5);`
+  - Font for swatch labels: `Rajdhani` 600 14px `#FFFFFF`.
+  - On click: the shoe image fades briefly (`opacity: 0.3` for 150ms) then fades back — simulating a color change (since we don't have different color images, use a CSS filter to shift hue on the shoe image: for "Crimson Fire" use `filter: hue-rotate(0deg) saturate(1.2)`, for "Stealth Grey" use `filter: grayscale(0.7)`, etc.).
+
+**Below the swatch selector:**
+- Two stat pills: `"LIMITED EDITION"` and `"HANDCRAFTED"` — pill badges same style as the hero micro-label.
+
+---
+
+### ➤ Section 8: PRICING / PURCHASE SECTION
+
+**Background:** `#070707`.
+
+**Title:** `"OWN THE FUTURE"` — `Orbitron` 900 48px `#FFFFFF` centered.
+
+**Layout:** 3 pricing cards side by side on desktop. Center card is highlighted.
+
+**Card 1 — "CLASSIC":**
+- Background: `#0F0F0F; border: 1px solid rgba(255,255,255,0.08);`
+- Label: `"CLASSIC"` — `Rajdhani` 700 12px `#A0A0A0` uppercase letter-spacing 4px.
+- Price: `"$149"` — `Orbitron` 700 48px `#FFFFFF`.
+- Feature list (use ✓ checkmarks in `#E8000D` for each):
+  - Standard Colorways (6)
+  - Basic Cushioning
+  - 1-Year Warranty
+  - Free Shipping
+- CTA: outline button `"SELECT"`.
+
+**Card 2 — "PRO" (center, featured):**
+- Background: `linear-gradient(135deg, #1A0000 0%, #0F0F0F 100%); border: 1px solid rgba(232,0,13,0.4); box-shadow: 0 0 40px rgba(232,0,13,0.15), 0 0 80px rgba(232,0,13,0.05);`
+- A "MOST POPULAR" ribbon/badge at top: `background: #E8000D; color: #FFFFFF; font: Rajdhani 700 11px; padding: 4px 12px; letter-spacing: 2px;`
+- Label: `"PRO"` — `Rajdhani` 700 12px `#E8000D` uppercase.
+- Price: `"$249"` — `Orbitron` 700 56px `#E8000D` with red glow text-shadow.
+- Feature list (all features from Classic plus):
+  - All 8 Colorways
+  - Reactive Cushioning Pro
+  - 360° Animation Display
+  - 3-Year Warranty
+  - Priority Shipping
+  - Custom Lace Set
+- CTA: filled red angled button `"GET YOURS NOW"` (same style as hero).
+
+**Card 3 — "ELITE":**
+- Same as Classic style.
+- Price: `"$399"` — `Orbitron` 700 48px `#FFFFFF`.
+- "ELITE" features:
+  - Custom Colorway Design
+  - Carbon Pro Cushioning
+  - Numbered Edition Cert
+  - Lifetime Warranty
+  - White Glove Delivery
+  - Exclusive Community Access
+- CTA: outline button `"SELECT"`.
+
+**Card animations:** When cards scroll into view — Card 1 slides from left, Card 2 scales up from `scale(0.9)`, Card 3 slides from right. All with `opacity: 0` → `opacity: 1` and 0.6s cubic-bezier ease.
+
+**Card 2 also has:** A slow rotating red ring behind it — a CSS `conic-gradient` ring that rotates 360° every 4 seconds: `animation: spin 4s linear infinite;` at very low opacity (0.3), purely decorative.
+
+---
+
+### ➤ Section 9: TESTIMONIALS / SOCIAL PROOF
+
+**Background:** Same dark with subtle red grid lines.
+
+**Title:** `"WORN BY CHAMPIONS"` — `Orbitron` 700 40px `#FFFFFF` centered.
+
+**Layout:** 3 testimonial cards in a row (or 2 on tablet). Each card:
+- Background: `#0F0F0F; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 32px;`
+- Quote marks `"` at top: `Orbitron` 900 64px `rgba(232,0,13,0.2)` absolute positioned.
+- Quote text: `Inter` 400 italic 15px `#A0A0A0` line-height 1.8.
+- Reviewer name: `Rajdhani` 700 16px `#FFFFFF`.
+- Reviewer title: `Rajdhani` 400 12px `#E8000D` uppercase letter-spacing 2px.
+- 5-star rating: 5 red stars `★★★★★` color `#E8000D` font-size 14px.
+
+**Sample testimonials (use these exactly):**
+1. `"I've run marathons in 12 different shoe brands. Nothing comes close to this. The sole response is unlike anything I've felt before."` — **MARCUS K.** / *Elite Marathon Runner*
+2. `"The design is art. I get stopped on the street every single time I wear these. The colorway options are insane."` — **ZARA M.** / *Fashion Influencer*
+3. `"For casual to performance, these do it all. The comfort rating of 99% isn't a lie — my feet have never been happier."` — **JAMES T.** / *Lifestyle Athlete*
+
+**Testimonial cards animate in** from bottom when scrolled into view, with staggered delays 0/150ms/300ms.
+
+---
+
+### ➤ Section 10: FULL-WIDTH IMAGE STRIP (Filmstrip / Gallery)
+
+**Layout:** A horizontally auto-scrolling filmstrip of shoe frames. Use frames: `001, 010, 020, 030, 040, 050, 061` — every 10th frame. Display them in a horizontal row that continuously scrolls left using CSS:
+
+```css
+@keyframes filmScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.film-strip {
+  display: flex;
+  width: max-content;
+  animation: filmScroll 20s linear infinite;
+}
+```
+
+Duplicate the 7 images to make the scroll seamless (render them twice).
+
+Each frame image in the strip: `height: 240px; width: auto; object-fit: cover; opacity: 0.6; filter: grayscale(0.3);` On hover on any image: `opacity: 1; filter: grayscale(0) saturate(1.3); transform: scale(1.05);`
+
+**Before the strip:** A `"GALLERY"` label in `Rajdhani` 600 12px `#E8000D` uppercase letter-spacing 5px.
+
+---
+
+### ➤ Section 11: NEWSLETTER / EMAIL CAPTURE
+
+**Background:** A dark section with a large decorative `"SOLX"` text watermark behind it — `Orbitron` 900 200px `rgba(255,255,255,0.02)` absolute positioned, centered, non-interactive.
+
+**Content center:**
+- Icon: An envelope SVG with a red glow.
+- Heading: `"JOIN THE INNER CIRCLE"` — `Orbitron` 700 36px `#FFFFFF` centered.
+- Sub: `"Be the first to access new drops, exclusive colorways, and members-only events."` — `Inter` 400 16px `#A0A0A0` centered. Max-width 480px.
+- Email input + button: a horizontal pill row:
+  - Input: `background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px 0 0 4px; padding: 16px 24px; color: #FFFFFF; font: Inter 400 15px; width: 100%;`
+  - On focus: `border-color: #E8000D; box-shadow: 0 0 0 2px rgba(232,0,13,0.2);`
+  - Button: `background: #E8000D; color: #FFFFFF; font: Rajdhani 700 13px uppercase letter-spacing 2px; padding: 16px 28px; border-radius: 0 4px 4px 0; white-space: nowrap;`
+- Below: `"🔒 No spam. Unsubscribe anytime."` — `Inter` 400 12px `#A0A0A0`.
+
+---
+
+### ➤ Section 12: FOOTER
+
+**Background:** `#030303; border-top: 1px solid rgba(232,0,13,0.15);`
+
+**Layout:** 4 columns:
+- Column 1: Brand logo `"SOLE//X"` in `Orbitron` 900 22px with red `//`. Tagline: `"Beyond every step."` in `Inter` 400 13px `#A0A0A0`. Social icons row: Twitter/X, Instagram, TikTok, YouTube — small SVG icons `20px × 20px`, color `#A0A0A0`. On hover: color `#E8000D; transform: translateY(-2px);`
+- Column 2: `"PRODUCT"` header in `Rajdhani` 600 11px `#A0A0A0` uppercase letter-spacing 3px. Links: Features, Specifications, Colorways, Gallery, Compare. Font: `Inter` 400 14px `#A0A0A0`. Hover: `color: #FFFFFF;`
+- Column 3: `"SUPPORT"` header. Links: FAQ, Shipping, Returns, Size Guide, Contact.
+- Column 4: `"LEGAL"` header. Links: Privacy Policy, Terms of Use, Cookie Policy.
+
+**Bottom bar:** Full-width border `border-top: 1px solid rgba(255,255,255,0.05)` then a row: `"© 2025 SOLE//X. All rights reserved."` left, `"MADE WITH PRECISION 🔴"` right. Font: `Inter` 400 12px `#A0A0A0`.
+
+---
+
+## 🎨 GLOBAL ANIMATION SYSTEM — IMPLEMENT ALL OF THESE
+
+### Scroll-Triggered Animations (using IntersectionObserver):
+Every major element that is not above-the-fold must use IntersectionObserver to trigger animations when it enters the viewport. The observer options: `{ threshold: 0.15, rootMargin: '0px 0px -50px 0px' }`. The "trigger" class adds `opacity: 1; transform: translateY(0)` and removes the initial hidden state.
+
+### Hover Micro-interactions (ALL interactive elements must have these):
+- All buttons: `transform: translateY(-2px)` on hover, `transform: translateY(0) scale(0.98)` on active/click. Box-shadow intensifies on hover.
+- All cards: `transform: translateY(-4px); border-color: rgba(232,0,13,0.3);` on hover.
+- All nav links: red underline slides from left on hover.
+- All swatches: scale up and get a glow ring on hover/active.
+
+### Cursor Effect:
+Add a custom cursor: a small `12px × 12px` red circle that follows the mouse with a slight delay (lag), using `transform: translate(x, y)` with JS `mousemove` listener and `requestAnimationFrame`. The cursor dot: `background: #E8000D; border-radius: 50%; position: fixed; pointer-events: none; z-index: 99999;`
+A larger outer ring `30px × 30px; border: 1px solid rgba(232,0,13,0.5);` follows with more lag (multiplier 0.1 instead of 0.2). On hover over buttons or links, the inner dot scales up to `20px` and the outer ring to `50px`.
+
+### Page Load Sequence (staggered, cinematic intro):
+1. (0ms): Background appears (it's already there, dark).
+2. (200ms): Navbar slides down.
+3. (500ms): Left column hero text starts fading in, line by line.
+4. (600ms): Right column shoe canvas fades in.
+5. (800ms): Floating HUD labels appear.
+6. (1000ms): Shoe does auto-teaser rotation (frames 1→15→1 over 2s).
+7. (1200ms): Scroll cue arrow appears and starts bouncing.
+
+### Red Particle Background Layer:
+Behind the entire website, add a very subtle particle system using plain JavaScript `
+
+` (absolutely positioned, `z-index: 0`, `pointer-events: none`). Render 60 small particles (1–2px red dots) that slowly drift upward and fade out, then respawn at the bottom. Each particle: random `x` position, random speed `0.2–0.8px/frame`, `rgba(232,0,13,0.15)` to `rgba(232,0,13,0.4)`. This runs forever in the background using `requestAnimationFrame`.
+
+### Smooth Scroll:
+Add `html { scroll-behavior: smooth; }` and use `scroll-snap-type: y mandatory` on major sections where appropriate (hero, scroll section, features) for clean, intentional section transitions.
+
+### Loading Screen:
+Before the website shows, display a full-screen loading overlay:
+- Background: `#050505`
+- Center: brand name `"SOLE//X"` in `Orbitron` 900 48px `#FFFFFF` with red glow, pulsing.
+- Below: a thin red loading bar that fills from 0% to 100% as the 61 frames preload. The bar: `height: 2px; background: linear-gradient(90deg, #8B0000, #E8000D, #FF6B6B); box-shadow: 0 0 10px #E8000D;`
+- Percentage text: `Orbitron` 700 14px `#E8000D` showing e.g. `"LOADING... 47%"`.
+- When 100% reached: the overlay fades out with `opacity: 0; transition: opacity 0.8s ease;` then `display: none`.
+
+---
+
+## 📐 RESPONSIVE BREAKPOINTS
+
+**Mobile (< 640px):**
+- All `Orbitron` headings: reduce font-size by 40–50%.
+- Hero: switch to single column (text above, shoe below).
+- Feature bento grid: single column stack.
+- Pricing cards: single column stack (show Pro card first).
+- Testimonials: single card, swipeable (touch scroll).
+- Scroll animation section: reduce height to `3600px` (still 61 frames, but shorter per frame). Floating HUD annotations are hidden on mobile. Progress indicator moves to bottom of screen.
+- Custom cursor: disabled on mobile (touch devices).
+- Filmstrip auto-scroll speed increases on mobile for better effect.
+
+**Tablet (640px – 1024px):**
+- Hero: single column.
+- Feature grid: 2-column.
+- Pricing: all 3 cards in a row but smaller.
+- Testimonials: 2 cards.
+
+---
+
+## 🔧 TECHNICAL REQUIREMENTS
+
+**Framework:** React (Vite) + TypeScript + Tailwind CSS (for Lovable). If using Bolt, use the same stack or Astro + React.
+
+**Packages to install / use:**
+- `framer-motion` — for page-load animations and card animations.
+- `react-intersection-observer` — for scroll-triggered reveals.
+- `@fontsource/orbitron`, `@fontsource/rajdhani`, `@fontsource/inter` — OR load from Google Fonts via a `<link>` tag in `index.html`.
+- No external animation library is needed for the shoe scroll — use vanilla JS scroll listener only for performance.
+- No Three.js, no GSAP — keep it lightweight. Pure CSS animations + vanilla JS scroll + Framer Motion.
+
+**File organization:**
+```
+/src
+  /components
+    Navbar.tsx
+    HeroSection.tsx
+    ScrollShoeSection.tsx
+    FeaturesGrid.tsx
+    SpecsStrip.tsx
+    ParallaxBanner.tsx
+    ColorVariants.tsx
+    PricingSection.tsx
+    Testimonials.tsx
+    FilmStrip.tsx
+    Newsletter.tsx
+    Footer.tsx
+    CustomCursor.tsx
+    LoadingScreen.tsx
+    ParticleBackground.tsx
+  /hooks
+    useScrollFrame.ts    (maps scroll position to frame index)
+    useIntersection.ts   (IntersectionObserver wrapper)
+    useFramePreloader.ts (preloads all 61 images)
+  /assets
+    /frames              (all 61 ezgif-frame-XXX.jpg files — MUST BE HERE)
+  App.tsx
+  main.tsx
+  index.css
+```
+
+**Performance requirements:**
+- Lazy-load all images except frames 1–5 (those are needed immediately).
+- Use `will-change: transform` on the shoe image element.
+- Use `requestAnimationFrame` to throttle scroll events.
+- Avoid layout thrash — don't read DOM dimensions inside scroll handlers.
+- Frames must be preloaded as `Image` objects, not lazy-loaded, so swapping is instant.
+
+---
+
+## 🎯 FINAL CHECKLIST — VERIFY ALL OF THESE BEFORE FINISHING
+
+- [ ] All 61 frames uploaded to `/public/frames/` or `/src/assets/frames/`
+- [ ] Scroll animation works — rotating shoe tied to scroll position
+- [ ] Loading screen appears and shows frame loading progress
+- [ ] Navbar is sticky and has glassmorphism effect
+- [ ] Custom cursor with red dot and ring works on desktop
+- [ ] Red particle background animates on canvas
+- [ ] Animated gradient mesh background moves in hero
+- [ ] All fonts loaded: Orbitron, Rajdhani, Inter
+- [ ] Color palette strictly followed (no blues, no greens, only red/black/white)
+- [ ] All buttons have angled/slanted clip-path style
+- [ ] CountUp animation on stats
+- [ ] Progress bar moves during scroll animation section
+- [ ] Zone text changes every 15 frames during scroll
+- [ ] Bento grid feature cards animate in with stagger
+- [ ] Parallax banner uses `background-attachment: fixed`
+- [ ] Horizontal filmstrip auto-scrolls infinitely
+- [ ] Pricing cards animate in from sides + center scale
+- [ ] Newsletter input has red focus ring
+- [ ] Footer is clean 4-column
+- [ ] Website is fully responsive on mobile
+- [ ] NO AI-generated images, NO placeholder images — ONLY the 61 frames
+- [ ] NO Lorem Ipsum anywhere — use the real copy provided in this prompt
+- [ ] Dark mode ONLY — no light mode toggle
+
+---
+
+📝 BRAND COPY SUMMARY
+
+Brand Name: SOLE//X  
+Tagline: "Beyond Every Step."  
+Hero Title: "REDEFINE YOUR STRIDE"  
+Hero Subtitle: "Engineered for those who demand more. Every curve, every sole, every stitch — precision-crafted for the extraordinary."  
+CTA Primary: "EXPLORE NOW"  
+CTA Secondary: "WATCH FILM"  
+Parallax Banner: "WHERE EVERY STEP COUNTS" / "Not just a shoe. A statement."  
+Newsletter: "JOIN THE INNER CIRCLE"  
+Footer Tagline: "Beyond every step."
+
+---
+
+This prompt is complete and exhaustive. Follow every instruction exactly. Do not deviate from the color palette, font choices, layout descriptions, or animation behaviors. The result should be a cinematic, premium, dark-mode shoe website that rivals apple.com in scroll quality and animation sophistication — using only the 61 provided image frames and the brand copy in this document. here is all the pitchers of shoe https://files.catbox.moe/g6bpph.zip
